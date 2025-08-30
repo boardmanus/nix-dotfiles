@@ -8,7 +8,7 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-#      ./suspend.nix
+      ./system.d/suspend.nix
     ];
 
   # Bootloader.
