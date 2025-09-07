@@ -17,7 +17,7 @@
     # inputs.nix-colors.homeManagerModules.default
 
     # You can also split up your configuration and import pieces of it here:
-    # ./nvim.nix
+    ./programs.nix
   ];
 
   nixpkgs = {
@@ -42,40 +42,14 @@
     config = {
       # Disable if you don't want unfree packages
       allowUnfree = true;
+      # Workaround for https://github.com/nix-community/home-manager/issues/2942
+      allowUnfreePredicate = _: true;
     };
   };
 
   home = {
     username = "craig";
     homeDirectory = "/home/craig";
-  };
-
-  # Add stuff for your user as you see fit:
-  # programs.neovim.enable = true;
-  home.packages = with pkgs; [ 
-    steam
-  ];
-
-  # Enable home-manager and git
-  programs.home-manager.enable = true;
-
-  programs.git = {
-    enable = true;
-    userName = "Craig";
-    userEmail = "boardmanzuz+git@gmail.com";
-  };
-
-  programs.zsh = {
-    enable = true;
-    enableCompletions = true;
-    autosuggestions.enable = true;
-    syntaxHighlighting.enable = true;
-
-    shellAliases = {
-      ll = "ls -l";
-      update = "sudo nixos-rebuild switch";
-    };
-    history.size = 10000;
   };
 
   # Nicely reload system units when changing configs

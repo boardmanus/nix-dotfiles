@@ -8,11 +8,6 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-      ./system.d/users.nix
-      ./system.d/networking.nix
-      ./system.d/services.nix
-      ./system.d/programs.nix
-      ./custom.d/suspend.nix
     ];
 
   # Bootloader.
@@ -46,12 +41,18 @@
   # Allow real-time
   security.rtkit.enable = true;
 
+  # Enable the Flakes feature and the accompanying new nix command-line tool
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
-  # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-  #  wget
+    # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
+    #  wget
     wl-clipboard
+    git
+    vim
+    wget
   ];
 
   # This value determines the NixOS release from which the default

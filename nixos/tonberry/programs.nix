@@ -1,6 +1,6 @@
-{ config, lib, pkgs, modulesPath, ... }:
+{ config, lib, pkgs, modulesPath, ... }: {
 
-{
+  # Program to install for the whole system
   programs = {
     # Some programs need SUID wrappers, can be configured further or are
     # started in user sessions.
