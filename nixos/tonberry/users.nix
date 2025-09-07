@@ -8,7 +8,7 @@
       # Be sure to change it (using passwd) after rebooting!
       initialPassword = "n3wGuy_";
       isNormalUser = true;
-      openssh.authorizedKeys.keys = lib.splitString "\n" (builtins.readFile ../../home/${user}/ssh.pub);
+      openssh.authorizedKeys.keys = lib.splitString "\n" (builtins.readFile ../../users/${user}/ssh.pub);
       extraGroups = [ "networkmanager" "wheel" ];
     };
   };
