@@ -24,6 +24,10 @@
     nodejs
     nodePackages.npm
     nodePackages.pnpm
+
+    # ZSH stuff
+    zsh-powerlevel10k
+    meslo-lgs-nf
   ];
 
   programs = {
@@ -54,6 +58,20 @@
     enableCompletion = true;
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
+
+    oh-my-zsh = {
+      enable = true;
+      theme = "powerlevel10k/powerlevel10k";
+      plugins = [
+        "git"
+        "sudo"
+        "command-not-found"
+      ];
+      extraConfig = ''
+        zstyle :omz:plugins:ssh-agent quiet yes
+        zstyle :omz:plugins:ssh-agent lazy yes
+      '';
+    };
 
     shellAliases = {
       ll = "ls -l";

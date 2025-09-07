@@ -1,5 +1,18 @@
 { config, lib, pkgs, modulesPath, ... }: {
 
+  # List packages installed in system profile. To search, run:
+  # $ nix search wget
+  environment = with pkgs; {
+    systemPackages = [
+      wl-clipboard
+      git
+      vim
+      wget
+    ];
+
+    pathsToLink = [ "/share/zsh" ];
+  };
+
   # Program to install for the whole system
   programs = {
     # Some programs need SUID wrappers, can be configured further or are

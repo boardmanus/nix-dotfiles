@@ -25,6 +25,9 @@
 
     # Import your generated (nixos-generate-config) hardware configuration
     ./hardware-configuration.nix
+
+    # Import home-manager's NixOS module
+    inputs.home-manager.nixosModules.home-manager
   ];
 
   nixpkgs = {
@@ -71,9 +74,23 @@
     nixPath = lib.mapAttrsToList (n: _: "${n}=flake:${n}") flakeInputs;
   };
 
+  # Bootloader.
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+  
   networking = {
     hostName = "tonberry";
     networkmanager.enable = true;
+  };
+
+  home-manager = {
+    extraSpecialArgs = { inherit inputs outputs; };
+    #useGlobalPkgs = true;
+    #useUserPackages = true;
+    users = {
+      # Import your home-manager configuration
+      craig = import ../../home-manager/craig;
+    };
   };
 
   # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
