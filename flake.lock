@@ -1,5 +1,29 @@
 {
   "nodes": {
+    "automatic-ripping-machine": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "pydvdid": "pydvdid"
+      },
+      "locked": {
+        "dir": "nixos",
+        "lastModified": 1753872594,
+        "narHash": "sha256-Q8EAWvYHZczqPGqbjC8IUv32eels5JJ+J9a5aUZlof4=",
+        "owner": "xieve",
+        "repo": "automatic-ripping-machine",
+        "rev": "34164e7848494b70b373d71c3e8fd8839df380b7",
+        "type": "github"
+      },
+      "original": {
+        "dir": "nixos",
+        "owner": "xieve",
+        "ref": "main",
+        "repo": "automatic-ripping-machine",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -53,8 +77,26 @@
         "type": "github"
       }
     },
+    "pydvdid": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1516844103,
+        "narHash": "sha256-PuhkXu62bc/9n2swaKe/O759xCyJ3LrHCJISbWzSUtk=",
+        "owner": "sjwood",
+        "repo": "pydvdid",
+        "rev": "03914fb7e24283c445e5af724f9d919b23caaf95",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sjwood",
+        "ref": "v1.1",
+        "repo": "pydvdid",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
+        "automatic-ripping-machine": "automatic-ripping-machine",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable"

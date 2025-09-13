@@ -12,6 +12,10 @@
     # Home manager
     home-manager.url = "github:nix-community/home-manager/release-25.05";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
+
+    # Automatic Ripping Machine
+    automatic-ripping-machine.url = "github:xieve/automatic-ripping-machine/main?dir=nixos";
+    automatic-ripping-machine.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = {

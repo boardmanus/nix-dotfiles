@@ -18,7 +18,6 @@
     # inputs.hardware.nixosModules.common-ssd
 
     # You can also split up your configuration and import pieces of it here:
-    # ./users.nix
     ./services.nix
     ./users.nix
     ./programs.nix
@@ -28,6 +27,8 @@
 
     # Import home-manager's NixOS module
     inputs.home-manager.nixosModules.home-manager
+
+    ./automatic-ripping-machine.nix
   ];
 
   nixpkgs = {
@@ -92,6 +93,9 @@
       craig = import ../../home-manager/craig;
     };
   };
+
+  # This machine is in NZ
+  time.timeZone = "Pacific/Auckland";
 
   # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
   system.stateVersion = "25.05";
