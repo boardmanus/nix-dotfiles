@@ -1,5 +1,16 @@
 { config, lib, pkgs, modulesPath, ... }: {
-  
+  # Virtualization
+  virtualisation = {
+    docker = {
+      enable = true;
+
+      rootless = {
+        enable = true;
+        setSocketVariable = true;
+      };
+    };
+  };
+
   # Services to setup for Tonberry
   services = {
     # Enable touchpad support (enabled default in most desktopManager).

@@ -11,7 +11,7 @@
         initialPassword = "n3wGuy_";
         isNormalUser = true;
         openssh.authorizedKeys.keys = lib.splitString "\n" (builtins.readFile ../../users/${user}/ssh.pub);
-        extraGroups = [ "networkmanager" "wheel" ];
+        extraGroups = [ "networkmanager" "wheel" "docker" ];
         #defaultUserShell = pkgs.zsh;
       };
     };
