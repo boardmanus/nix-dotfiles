@@ -14,9 +14,7 @@ let
   gid = config.users.groups.media.gid;
 in
 {
-  age.secrets = {
-    omdbapi.file = ../../secrets/omdbapi.age;
-  };
+  age.secrets.omdbapi.file = ../../secrets/omdbapi.age;
 
   services.automatic-ripping-machine = {
     enable = true;
@@ -25,7 +23,7 @@ in
       DISABLE_LOGIN = true;
       WEBSERVER_IP = "127.0.0.1";
       WEBSERVER_PORT = 27570;
-      OMDB_API_KEY = builtins.readFile config.age.secrets.omdbapi.path;
+      OMDB_API_KEY = config.age.secrets.omdbapi.path;
       DATE_FORMAT = "%Y-%m-%d %H:%M:%S";
       RAW_PATH = "${baseFolder}/raw/";
       TRANSCODE_PATH = "${baseFolder}/transcoded/";

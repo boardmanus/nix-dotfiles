@@ -38,20 +38,17 @@
 
   programs = {
     home-manager.enable = true;
-    
-    tmux = {
-      enable = true;
-      clock24 = true;
-      keyMode = "vi";
-      extraConfig = "mouse on";
-    };
-
     btop.enable = true; # replacement of htop/nmon
     jq.enable = true; # A lightweight and flexible command-line JSON processor
     ssh.enable = true;
   };
 
-    # Enable home-manager and git
+  programs.tmux = {
+    enable = true;
+    clock24 = true;
+    keyMode = "vi";
+    extraConfig = "mouse on";
+  };
 
   programs.git = {
     enable = true;

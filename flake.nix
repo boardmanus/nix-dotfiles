@@ -81,6 +81,7 @@
         modules = [
           # > Our main home-manager configuration file <
           ./home-manager/craig
+          inputs.agenix.homeManagerModules.default
         ];
       };
     };
