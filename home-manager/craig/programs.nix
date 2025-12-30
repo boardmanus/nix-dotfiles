@@ -3,32 +3,38 @@
   pkgs,
   ...
 }: {
-  home.packages = with pkgs; [
-    # archives
-    zip
-    unzip
-    p7zip
+  home = {
+    packages = with pkgs; [
+      # archives
+      zip
+      unzip
+      p7zip
 
-    # utils
-    ripgrep
-    htop
+      # utils
+      ripgrep
+      htop
 
-    # misc
-    libnotify
-    xdg-utils
-    graphviz
+      # misc
+      libnotify
+      xdg-utils
+      graphviz
 
-    # IDE
-    vscode
+      # IDE
+      vscode
 
-    nodejs
-    nodePackages.npm
-    nodePackages.pnpm
+      nodejs
+      nodePackages.npm
+      nodePackages.pnpm
 
-    # ZSH stuff
-    zsh-powerlevel10k
-    meslo-lgs-nf
-  ];
+      # ZSH stuff
+      zsh-powerlevel10k
+      meslo-lgs-nf
+    ];
+
+    file = {
+      ".p10k.zsh".text = builtins.readFile ./p10k.zsh;
+    };
+  };
 
   programs = {
     home-manager.enable = true;
