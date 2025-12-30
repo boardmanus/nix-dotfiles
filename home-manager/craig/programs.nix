@@ -22,9 +22,8 @@
       # IDE
       vscode
 
+      # Node
       nodejs
-      nodePackages.npm
-      nodePackages.pnpm
 
       # ZSH stuff
       zsh-powerlevel10k
