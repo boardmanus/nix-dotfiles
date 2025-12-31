@@ -39,7 +39,11 @@
     home-manager.enable = true;
     btop.enable = true; # replacement of htop/nmon
     jq.enable = true; # A lightweight and flexible command-line JSON processor
-    ssh.enable = true;
+  };
+
+  programs.ssh = {
+    enable = true;
+    enableDefaultConfig = false;
   };
 
   programs.tmux = {
@@ -49,10 +53,18 @@
     extraConfig = "mouse on";
   };
 
+  programs.direnv = {
+    enable = true;
+    enableZshIntegration = true;
+    nix-direnv.enable = true;
+  };
+  
   programs.git = {
     enable = true;
-    userName = "Craig";
-    userEmail = "boardmanzuz+git@gmail.com";
+    settings.user = {
+      name = "Craig";
+      email = "boardmanzuz+git@gmail.com";
+    };
   };
 
   programs.zsh = {
@@ -68,6 +80,7 @@
         "git"
         "sudo"
         "command-not-found"
+        "direnv"
       ];
       extraConfig = ''
         zstyle :omz:plugins:ssh-agent quiet yes
