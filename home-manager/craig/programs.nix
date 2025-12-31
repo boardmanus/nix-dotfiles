@@ -30,9 +30,9 @@
       meslo-lgs-nf
     ];
 
-    file = {
-      ".p10k.zsh".text = builtins.readFile ./p10k.zsh;
-    };
+    #file = {
+    #  ".p10k.zsh".text = builtins.readFile ./config-files/p10k.zsh;
+    #};
   };
 
   programs = {
@@ -78,6 +78,11 @@
         name = "zsh-powerlevel10k";
         src = "${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/";
         file = "powerlevel10k.zsh-theme";
+      }
+      {
+        name = "powerlevel10k-config";
+        src = ./config-files;
+        file = "p10k.zsh";
       }
     ];
 
