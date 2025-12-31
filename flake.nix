@@ -23,6 +23,7 @@
 
   outputs = {
     self,
+    agenix,
     nixpkgs,
     home-manager,
     ...
@@ -66,7 +67,7 @@
         modules = [
           # > Our main nixos configuration file <
           ./nixos/tonberry
-          inputs.agenix.nixosModules.default
+          agenix.nixosModules.default
           inputs.automatic-ripping-machine.nixosModules.default
         ];
       };
@@ -81,7 +82,7 @@
         modules = [
           # > Our main home-manager configuration file <
           ./home-manager/craig
-          inputs.agenix.homeManagerModules.default
+          agenix.homeManagerModules.default
         ];
       };
     };

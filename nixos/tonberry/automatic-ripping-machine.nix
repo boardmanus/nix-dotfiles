@@ -7,6 +7,7 @@
 
 let
   baseFolder = "/home/arm";
+  #baseFolder = "/var/lib/arm";
   configFolder = "/etc/arm";
   handbrakeArgs = preset: "--preset-import-file '${configFolder}/handbrake/${preset}.json'";
   HB_PRESET_DVD = "mkv_720p30_x265";
@@ -14,7 +15,11 @@ let
   gid = config.users.groups.media.gid;
 in
 {
-  age.secrets.omdbapi.file = ../../secrets/omdbapi.age;
+
+  age = {
+    identityPaths = [ "/home/craig/.ssh/id_ed25519_agenix" ];
+    secrets.omdbapi.file = ../../secrets/omdbapi.age;
+  };
 
   services.automatic-ripping-machine = {
     enable = true;
@@ -46,10 +51,9 @@ in
     inherit uid;
   };
 
-  #systemd.services."arm@".serviceConfig.ReadWritePaths = [
-  #  "${baseFolder}/movies"
-  #  "${baseFolder}/series"
-  #];
+  systemd.services."arm@".serviceConfig.ReadWritePaths = [
+    "${baseFolder}"
+  ];
 
   systemd.tmpfiles.settings."50-arm-handbrake-presets" = {
     "${configFolder}/handbrake"."L+".argument = toString ./handbrake;
