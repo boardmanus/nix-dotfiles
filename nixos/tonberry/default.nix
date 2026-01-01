@@ -28,7 +28,7 @@
     # Import home-manager's NixOS module
     inputs.home-manager.nixosModules.home-manager
 
-    ./automatic-ripping-machine.nix
+    #./automatic-ripping-machine.nix
   ];
 
   nixpkgs = {

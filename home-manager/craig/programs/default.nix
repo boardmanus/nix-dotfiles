@@ -5,6 +5,8 @@
 }: {
   home = {
     packages = with pkgs; [
+      nixfmt-rfc-style
+      
       # archives
       zip
       unzip
@@ -22,8 +24,10 @@
       # IDE
       vscode
 
-      # Node
+      # Dev
       nodejs
+      binutils
+      coreutils
 
       # ZSH stuff
       zsh-powerlevel10k
@@ -39,6 +43,36 @@
     home-manager.enable = true;
     btop.enable = true; # replacement of htop/nmon
     jq.enable = true; # A lightweight and flexible command-line JSON processor
+  };
+
+  programs.vscode = {
+    enable = true;
+    profiles.default = {
+      userSettings = {
+        # Example: Nix-specific settings, notice the quoting for keys with dots
+        "[nix]"."editor.tabSize" = 2;
+        "nix.enableLanguageServer" = true;
+        "nix.serverPath" = "nixd";
+        "nix.formatterPath" = "nixfmt";
+        "security.workspace.trust.untrustedFiles" = "open";
+
+        # Terminal customization
+        "terminal.integrated.fontFamily" = "'MesloLGS NF'";
+        "terminal.integrated.fontLigatures.enabled" = true;
+        "workbench.colorTheme" = "Solarized Dark";
+      };
+      extensions = with pkgs.vscode-extensions; [
+        eamodio.gitlens
+        jnoortheen.nix-ide
+        ms-python.black-formatter
+        ms-python.debugpy
+        ms-python.flake8
+        ms-python.isort
+        ms-python.python
+        ms-python.vscode-pylance
+        ms-vscode.hexeditor
+      ];
+    };
   };
 
   programs.ssh = {
@@ -81,7 +115,7 @@
       }
       {
         name = "powerlevel10k-config";
-        src = ./config-files;
+        src = ../config-files;
         file = "p10k.zsh";
       }
     ];

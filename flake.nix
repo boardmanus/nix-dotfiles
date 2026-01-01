@@ -4,6 +4,7 @@
   inputs = {
     # Nixpkgs
     nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
+  
     # You can access packages and modules from different nixpkgs revs
     # at the same time. Here's an working example:
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -16,18 +17,23 @@
     home-manager.url = "github:nix-community/home-manager/release-25.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
+    # Add the nix-vscode-extensions flake
+    nix-vscode-extensions.url = "github:nix-community/nix-vscode-extensions";
+
     # Automatic Ripping Machine
-    automatic-ripping-machine.url = "github:xieve/automatic-ripping-machine/main?dir=nixos";
-    automatic-ripping-machine.inputs.nixpkgs.follows = "nixpkgs";
+    #automatic-ripping-machine.url = "github:xieve/automatic-ripping-machine/main?dir=nixos";
+    #automatic-ripping-machine.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = {
+  outputs = inputs@{
     self,
-    agenix,
     nixpkgs,
+    nixpkgs-unstable,
+    agenix,
     home-manager,
+    nix-vscode-extensions,
     ...
-  } @ inputs: let
+  }: let
     inherit (self) outputs;
     # Supported systems for your flake packages, shell, etc.
     systems = [
@@ -46,15 +52,18 @@
     # Your custom packages
     # Accessible through 'nix build', 'nix shell', etc
     packages = forAllSystems (system: import ./pkgs nixpkgs.legacyPackages.${system});
+
     # Formatter for your nix files, available through 'nix fmt'
     # Other options beside 'alejandra' include 'nixpkgs-fmt'
     formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.alejandra);
 
     # Your custom packages and modifications, exported as overlays
     overlays = import ./overlays {inherit inputs;};
+  
     # Reusable nixos modules you might want to export
     # These are usually stuff you would upstream into nixpkgs
     nixosModules = import ./modules/nixos;
+
     # Reusable home-manager modules you might want to export
     # These are usually stuff you would upstream into home-manager
     homeManagerModules = import ./modules/home-manager;
@@ -67,8 +76,9 @@
         modules = [
           # > Our main nixos configuration file <
           ./nixos/tonberry
+          home-manager.nixosModules.home-manager
           agenix.nixosModules.default
-          inputs.automatic-ripping-machine.nixosModules.default
+          #inputs.automatic-ripping-machine.nixosModules.default
         ];
       };
     };

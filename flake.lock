@@ -21,30 +21,6 @@
         "type": "github"
       }
     },
-    "automatic-ripping-machine": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "pydvdid": "pydvdid"
-      },
-      "locked": {
-        "dir": "nixos",
-        "lastModified": 1764607308,
-        "narHash": "sha256-sFwEkcIzVF78K9SEeP17RxrXfsyrvhblH5D1ewSs+WI=",
-        "owner": "xieve",
-        "repo": "automatic-ripping-machine",
-        "rev": "873a08861f71a4e8d1932c992084989e88ae5222",
-        "type": "github"
-      },
-      "original": {
-        "dir": "nixos",
-        "owner": "xieve",
-        "ref": "main",
-        "repo": "automatic-ripping-machine",
-        "type": "github"
-      }
-    },
     "darwin": {
       "inputs": {
         "nixpkgs": [
@@ -109,6 +85,24 @@
         "type": "github"
       }
     },
+    "nix-vscode-extensions": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_2"
+      },
+      "locked": {
+        "lastModified": 1767234529,
+        "narHash": "sha256-3vtr5xHxOx+loW32YRt1ww/aI00ignJbNzFKGzANbI8=",
+        "owner": "nix-community",
+        "repo": "nix-vscode-extensions",
+        "rev": "9622747080c8cb57eaecba1985e48fc1f0bd1feb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "nix-vscode-extensions",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1754028485,
@@ -143,6 +137,22 @@
     },
     "nixpkgs_2": {
       "locked": {
+        "lastModified": 1766025857,
+        "narHash": "sha256-Lav5jJazCW4mdg1iHcROpuXqmM94BWJvabLFWaJVJp0=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "def3da69945bbe338c373fddad5a1bb49cf199ce",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "def3da69945bbe338c373fddad5a1bb49cf199ce",
+        "type": "github"
+      }
+    },
+    "nixpkgs_3": {
+      "locked": {
         "lastModified": 1766885793,
         "narHash": "sha256-P6RVkrM9JLCW6xBjSwHfgTOQ1JwBUma5xe5LI8xAPC0=",
         "owner": "nixos",
@@ -157,29 +167,12 @@
         "type": "github"
       }
     },
-    "pydvdid": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1516844103,
-        "narHash": "sha256-PuhkXu62bc/9n2swaKe/O759xCyJ3LrHCJISbWzSUtk=",
-        "owner": "sjwood",
-        "repo": "pydvdid",
-        "rev": "03914fb7e24283c445e5af724f9d919b23caaf95",
-        "type": "github"
-      },
-      "original": {
-        "owner": "sjwood",
-        "ref": "v1.1",
-        "repo": "pydvdid",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "agenix": "agenix",
-        "automatic-ripping-machine": "automatic-ripping-machine",
         "home-manager": "home-manager_2",
-        "nixpkgs": "nixpkgs_2",
+        "nix-vscode-extensions": "nix-vscode-extensions",
+        "nixpkgs": "nixpkgs_3",
         "nixpkgs-unstable": "nixpkgs-unstable"
       }
     },
