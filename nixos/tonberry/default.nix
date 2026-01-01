@@ -18,17 +18,17 @@
     # inputs.hardware.nixosModules.common-ssd
 
     # You can also split up your configuration and import pieces of it here:
-    ./services.nix
-    ./users.nix
-    ./programs.nix
+    ./services
+    ./programs
 
     # Import your generated (nixos-generate-config) hardware configuration
     ./hardware-configuration.nix
 
+    # Users of the system
+    ./users.nix
+
     # Import home-manager's NixOS module
     inputs.home-manager.nixosModules.home-manager
-
-    #./automatic-ripping-machine.nix
   ];
 
   nixpkgs = {

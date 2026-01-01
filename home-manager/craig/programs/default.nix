@@ -37,6 +37,9 @@
       binutils
       coreutils
 
+      # Gaming
+      steam
+
       # ZSH stuff
       zsh-powerlevel10k
       meslo-lgs-nf

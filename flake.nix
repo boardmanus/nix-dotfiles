@@ -77,7 +77,6 @@
           # > Our main nixos configuration file <
           ./nixos/tonberry
           agenix.nixosModules.default
-          #inputs.automatic-ripping-machine.nixosModules.default
         ];
       };
     };

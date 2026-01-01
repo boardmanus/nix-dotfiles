@@ -1,6 +1,4 @@
-{ pkgs, lib, ... }:
-
-{
+{ pkgs, lib, ... }: {
   programs.vscode = {
     enable = true;
     profiles.default = {
