@@ -76,7 +76,6 @@
         modules = [
           # > Our main nixos configuration file <
           ./nixos/tonberry
-          home-manager.nixosModules.home-manager
           agenix.nixosModules.default
           #inputs.automatic-ripping-machine.nixosModules.default
         ];
