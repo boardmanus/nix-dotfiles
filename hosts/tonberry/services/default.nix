@@ -15,8 +15,6 @@
         enable = true;
         setSocketVariable = true;
       };
-
-      package = pkgs.docker_29;
     };
   };
 

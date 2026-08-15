@@ -1,4 +1,5 @@
-{ pkgs, lib, ... }: {
+{ pkgs, lib, ... }:
+{
   programs.vscode = {
     enable = true;
     profiles.default = {
@@ -13,6 +14,7 @@
         # Terminal customization
         "terminal.integrated.fontFamily" = "'MesloLGS NF'";
         "terminal.integrated.fontLigatures.enabled" = true;
+        "terminal.integrated.scrollback" = 100000;
         "workbench.colorTheme" = "Solarized Dark";
       };
       extensions = with pkgs.vscode-extensions; [
