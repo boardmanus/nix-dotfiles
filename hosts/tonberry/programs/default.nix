@@ -1,4 +1,15 @@
-{ config, lib, pkgs, modulesPath, ... }: {
+{
+  config,
+  lib,
+  pkgs,
+  modulesPath,
+  ...
+}:
+{
+
+  imports = [
+    #./hyprland.nix
+  ];
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
@@ -15,25 +26,13 @@
 
   # Program to install for the whole system
   programs = {
-    # Some programs need SUID wrappers, can be configured further or are
-    # started in user sessions.
-    # mtr.enable = true;
-    # gnupg.agent = {
-    #   enable = true;
-    #   enableSSHSupport = true;
-    # };
 
-    firefox = {
-      enable = true;
-    };
+    firefox.enable = true;
+    zsh.enable = true;
 
     neovim = {
       enable = true;
       defaultEditor = true;
-    };
-
-    zsh = {
-      enable = true;
     };
   };
 }

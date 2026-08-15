@@ -8,7 +8,7 @@
       "*" = {
         forwardAgent = true;
         addKeysToAgent = "yes";
-        };
+      };
     };
   };
 }

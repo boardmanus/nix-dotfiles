@@ -2,9 +2,12 @@
   lib,
   pkgs,
   ...
-}: {
+}:
+{
 
   imports = [
+    ./git.nix
+    ./hyprland.nix # Hyprland window manager setup
     ./ssh.nix # Craig's ssh setup
     ./vscode.nix # vscode configuration
   ];
@@ -14,7 +17,7 @@
       # nix specific
       nixd
       nixfmt-rfc-style
-      
+
       # archives
       zip
       unzip
@@ -44,10 +47,6 @@
       zsh-powerlevel10k
       meslo-lgs-nf
     ];
-
-    #file = {
-    #  ".p10k.zsh".text = builtins.readFile ./config-files/p10k.zsh;
-    #};
   };
 
   programs = {
@@ -68,21 +67,12 @@
     enableZshIntegration = true;
     nix-direnv.enable = true;
   };
-  
-  programs.git = {
-    enable = true;
-    settings.user = {
-      name = "Craig";
-      email = "boardmanzuz+git@gmail.com";
-    };
-  };
 
   programs.zsh = {
-    enable = true;
     enableCompletion = true;
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
-    
+
     plugins = [
       {
         name = "zsh-powerlevel10k";
