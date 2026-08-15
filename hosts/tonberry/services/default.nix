@@ -1,4 +1,11 @@
-{ config, lib, pkgs, modulesPath, ... }: {
+{
+  config,
+  lib,
+  pkgs,
+  modulesPath,
+  ...
+}:
+{
   # Virtualization
   virtualisation = {
     docker = {
@@ -8,6 +15,8 @@
         enable = true;
         setSocketVariable = true;
       };
+
+      package = pkgs.docker_29;
     };
   };
 
