@@ -10,13 +10,14 @@
     ./hyprland.nix # Hyprland window manager setup
     ./ssh.nix # Craig's ssh setup
     ./vscode.nix # vscode configuration
+    ./zsh.nix # zsh configuration
   ];
 
   home = {
     packages = with pkgs; [
       # nix specific
       nixd
-      nixfmt-rfc-style
+      nixfmt
 
       # archives
       zip
@@ -44,6 +45,8 @@
       steam
 
       # ZSH stuff
+      fzf
+      zsh
       zsh-powerlevel10k
       meslo-lgs-nf
     ];
@@ -68,43 +71,9 @@
     nix-direnv.enable = true;
   };
 
-  programs.zsh = {
-    enableCompletion = true;
-    autosuggestion.enable = true;
-    syntaxHighlighting.enable = true;
-
-    plugins = [
-      {
-        name = "zsh-powerlevel10k";
-        src = "${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/";
-        file = "powerlevel10k.zsh-theme";
-      }
-      {
-        name = "powerlevel10k-config";
-        src = ../config-files;
-        file = "p10k.zsh";
-      }
-    ];
-
-    oh-my-zsh = {
-      enable = true;
-      plugins = [
-        "git"
-        "sudo"
-        "command-not-found"
-        "direnv"
-      ];
-      extraConfig = ''
-        zstyle :omz:plugins:ssh-agent quiet yes
-        zstyle :omz:plugins:ssh-agent lazy yes
-      '';
-    };
-
-    shellAliases = {
-      ll = "ls -l";
-      update = "sudo nixos-rebuild switch";
-    };
-    history.size = 10000;
+  programs.fzf = {
+    enable = true;
+    enableZshIntegration = true;
   };
 
   services = {
